@@ -1,0 +1,2 @@
+# Untuk pengguna direnv (opsional)
+source_env .env

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan Deploy — LSI Enterprise Suite</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.6;padding:24px 16px}
+  .wrap{max-width:860px;margin:0 auto}
+  header{background:linear-gradient(150deg,#0b3355,#12466f);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:20px;box-shadow:0 14px 40px rgba(11,51,85,.25)}
+  header h1{font-size:21px;letter-spacing:.2px;margin-bottom:6px}
+  header p{font-size:13px;opacity:.85}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 11px;font-size:11px;margin-top:12px;margin-right:6px}
+  .card{background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(15,23,42,.06);border:1px solid #e8eef5}
+  .step{display:flex;gap:14px;margin-bottom:26px}
+  .step:last-child{margin-bottom:0}
+  .num{flex:0 0 34px;height:34px;border-radius:10px;background:#0b3355;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .step h3{font-size:15px;margin-bottom:6px;color:#0b3355}
+  .step p{font-size:13.5px;color:#334155;margin-bottom:8px}
+  code{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#0b3355}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:11px;padding:14px 16px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;margin:8px 0}
+  pre b{color:#fbbf24;font-weight:600}
+  .btn{display:inline-block;background:linear-gradient(150deg,#12466f,#0b3355);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;margin:6px 8px 0 0}
+  .btn.alt{background:linear-gradient(150deg,#f0a71b,#d99413)}
+  .note{background:#eff6ff;border-left:4px solid #3b82f6;border-radius:8px;padding:12px 14px;font-size:13px;color:#1e3a5f;margin:10px 0}
+  .warn{background:#fff7ed;border-left:4px solid #f59e0b;border-radius:8px;padding:12px 14px;font-size:13px;color:#7c4a03;margin:10px 0}
+  .ok{background:#f0fdf4;border-left:4px solid #22c55e;border-radius:8px;padding:12px 14px;font-size:13px;color:#14532d;margin:10px 0}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;margin:10px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eef2f7}
+  th{background:#f8fafc;color:#475569;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .pill.dir{background:#ecfdf5;color:#047857}
+  .pill.sm{background:#eff6ff;color:#1d4ed8}
+  .pill.hr{background:#fef2f2;color:#b91c1c}
+  h2{font-size:16px;color:#0b3355;margin-bottom:14px}
+  .foot{text-align:center;font-size:12px;color:#94a3b8;padding:18px 0 6px}
+  .kbd{font-family:ui-monospace,Menlo,monospace;background:#fff;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Panduan Deploy Database — LSI Enterprise Suite</h1>
+    <p>CV. Lima Samudra Indonesia · project <strong>uerzwvgyqubexqislwpu</strong></p>
+    <span class="badge">± 5 menit</span>
+    <span class="badge">tanpa instalasi</span>
+    <span class="badge">aman diulang</span>
+  </header>
+
+  <div class="card">
+    <h2>4 langkah saja</h2>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h3>Buka SQL Editor project Anda</h3>
+        <p>Klik tombol di bawah → masuk ke Supabase → pilih menu <strong>SQL Editor</strong> → <strong>New query</strong>.</p>
+        <a class="btn" href="https://supabase.com/dashboard/project/uerzwvgyqubexqislwpu/sql/new" target="_blank" rel="noopener">Buka SQL Editor</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h3>Tempel isi file <code>supabase/seed_full.sql</code></h3>
+        <p>Buka file itu di editor/Notepad, tekan <span class="kbd">Ctrl</span>+<span class="kbd">A</span> lalu <span class="kbd">Ctrl</span>+<span class="kbd">C</span>, tempel di SQL Editor, klik <strong>Run</strong> (atau <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span>).</p>
+        <p>Isinya: <strong>59 tabel</strong>, <strong>6 view</strong>, <strong>70 policy keamanan</strong>, 17 trigger, dan seluruh data asli perusahaan (20 karyawan, 7 proyek, 28 material, RAB, invoice, payroll, K3, aset).</p>
+        <div class="note">Proses ±30–60 detik. Kalau koneksi terputus di tengah, <strong>cukup Run ulang</strong> — semua perintah dibuat aman diulang.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h3>Pastikan hasilnya benar</h3>
+        <p>Buka file <code>supabase/CHECK.sql</code>, tempel di query baru, Run. Semua baris harus berstatus <strong>OK</strong>:</p>
+        <pre>Karyawan (harap 20)          | 20          | <b>OK</b>
+Proyek (harap 7)             | 7           | <b>OK</b>
+Policy RLS (harap 65)        | 70          | <b>OK</b>
+Nilai kontrak aktif          | 13440000000 | <b>OK</b></pre>
+        <div class="ok">Kalau semua OK → database siap. Tidak perlu apa pun lagi untuk modul aplikasi.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h3>Buat akun &amp; isi kunci aplikasi</h3>
+        <p><strong>4a.</strong> <strong>Authentication → Users → Add user</strong>, centang <em>Auto Confirm User</em>. Daftar email ada di hasil <code>CHECK.sql</code> bagian bawah (tabel <code>auth_seed_reference</code>).</p>
+        <p><strong>4b.</strong> Beri peran — jalankan di SQL Editor:</p>
+        <pre>select public.grant_role('<b>purwanto@limasamudra.co.id</b>','<b>direktur</b>');</pre>
+        <p><strong>4c.</strong> <strong>Project Settings → API Keys</strong> → copy <em>publishable key</em> → buka <code>web/config.js</code> → ganti baris:</p>
+        <pre>SUPABASE_ANON_KEY: "<b>tempel-di-sini</b>",</pre>
+        <p><strong>4d.</strong> Buka <code>web/index.html</code> → login → data langsung dari database.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Akun yang disarankan</h2>
+    <table>
+      <tr><th>Email</th><th>Peran</th><th>Yang bisa dilihat</th></tr>
+      <tr><td>purwanto@limasamudra.co.id</td><td><span class="pill dir">direktur</span></td><td>7 proyek, payroll, rekening, semua modul</td></tr>
+      <tr><td>khresna@limasamudra.co.id</td><td><span class="pill dir">gm</span></td><td>7 proyek, approval Rp 100–500 jt</td></tr>
+      <tr><td>fajar@limasamudra.co.id</td><td><span class="pill sm">finance</span></td><td>invoice, kas/bank, budget control</td></tr>
+      <tr><td>hrd@limasamudra.co.id</td><td><span class="pill hr">hrd</span></td><td>karyawan, absensi, cuti, payroll</td></tr>
+      <tr><td>hendra@limasamudra.co.id</td><td><span class="pill sm">pm</span></td><td>proyek yang dipimpin, RAB, progres</td></tr>
+      <tr><td>bambang@limasamudra.co.id</td><td><span class="pill sm">site_manager</span></td><td>4 proyek miliknya; payroll &amp; rekening <strong>tidak</strong> terlihat</td></tr>
+    </table>
+    <div class="warn">Login berhasil tetapi data kosong? Berarti <code>grant_role()</code> belum dijalankan — peran default adalah <code>mandor</code> (hak paling kecil).</div>
+  </div>
+
+  <div class="card">
+    <h2>Kalau ada kendala</h2>
+    <table>
+      <tr><th>Pesan / gejala</th><th>Solusi</th></tr>
+      <tr><td>Halaman tetap mode demo</td><td>Publishable key belum diisi di <code>web/config.js</code></td></tr>
+      <tr><td>“Invalid login credentials”</td><td>User belum dibuat atau belum dikonfirmasi — buat ulang dengan centang <em>Auto Confirm</em></td></tr>
+      <tr><td><code>permission denied for table …</code></td><td>Belum login, atau policy belum terpasang → Run ulang <code>seed_full.sql</code></td></tr>
+      <tr><td><code>stack depth limit exceeded</code></td><td>Fungsi peran bukan <code>SECURITY DEFINER</code> → run ulang bagian migrasi 04</td></tr>
+      <tr><td>Run SQL terputus</td><td>Aman: jalankan ulang <code>seed_full.sql</code> dari awal</td></tr>
+    </table>
+    <p style="font-size:13px;margin-top:10px">Butuh langkah otomatis di komputer sendiri?</p>
+    <a class="btn alt" href="#" onclick="return false">Windows: klik dua kali DEPLOY.bat</a>
+    <a class="btn alt" href="#" onclick="return false">macOS/Linux: bash tools/deploy.sh</a>
+  </div>
+
+  <div class="foot">
+    LSI Enterprise Suite · dokumen ini juga tersedia sebagai
+    <code>docs/05-langkah-deploy.html</code> dan panduan lengkap di <code>docs/04-panduan-supabase.md</code>
+  </div>
+</div>
+</body>
+</html>

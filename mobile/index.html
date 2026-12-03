@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0b3355">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LSI Lapangan — Pelaksana</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --navy:#0b3355; --navy2:#082944; --gold:#f0a71b; --teal:#0f766e;
+  --ink:#0f172a; --muted:#64748b; --line:#e5eaf0; --bg:#f2f5f9;
+  --ok:#16a34a; --warn:#d97706; --danger:#dc2626; --info:#2563eb;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,'Segoe UI',Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45;overscroll-behavior-y:contain}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit;border:none;background:none}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px;width:100%;outline:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+textarea{resize:none;min-height:78px}
+#app{min-height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;background:var(--bg);position:relative}
+.topbar{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;position:sticky;top:0;z-index:40}
+.tb-row{display:flex;align-items:center;gap:10px}
+.tb-title{font-size:15px;font-weight:750;letter-spacing:-.2px}
+.tb-sub{font-size:11px;color:#9fbdd8}
+.avat{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:750;font-size:12px;flex-shrink:0}
+.body{flex:1;padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:9.5px;font-weight:650;color:#94a3b8;border-radius:10px}
+.nav div.active{color:var(--navy);background:#eef4fa}
+.nav div span{font-size:18px;line-height:1}
+.card{background:#fff;border-radius:15px;padding:14px;box-shadow:0 1px 2px rgba(15,23,42,.05);margin-bottom:11px}
+.card.tight{padding:0;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.h{font-size:15px;font-weight:750;letter-spacing:-.2px}
+.lbl{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);font-weight:750}
+.muted{color:var(--muted)}
+.f11{font-size:11px}.f12{font-size:12px}.f13{font-size:13px}
+.b7{font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:750;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.chip.ok{background:#dcfce7;color:#15803d}.chip.warn{background:#fef3c7;color:#b45309}
+.chip.danger{background:#fee2e2;color:#b91c1c}.chip.info{background:#dbeafe;color:#1d4ed8}
+.chip.gray{background:#f1f5f9;color:var(--muted)}.chip.teal{background:#ccfbf1;color:#0f766e}
+.bar{height:7px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#0f766e)}
+.bar.gold i{background:linear-gradient(90deg,#ffc247,#f0a71b)}
+.bar.danger i{background:linear-gradient(90deg,#f87171,#dc2626)}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:12px;font-weight:700;font-size:13.5px;background:#fff;border:1px solid var(--line);width:100%;transition:.12s}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(150deg,#12466f,var(--navy));color:#fff;border:none;box-shadow:0 4px 14px rgba(11,51,85,.28)}
+.btn.gold{background:linear-gradient(150deg,#ffc247,#f0a71b);color:#3d2600;border:none}
+.btn.teal{background:linear-gradient(150deg,#14b8a6,#0f766e);color:#fff;border:none}
+.btn.danger{background:linear-gradient(150deg,#ef4444,#dc2626);color:#fff;border:none}
+.btn.sm{padding:8px 12px;font-size:12px;border-radius:10px;width:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{background:#fff;border-radius:14px;padding:13px 9px;text-align:center;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:.12s;border:1px solid transparent}
+.tile:active{transform:scale(.97);background:#f8fafc}
+.tile .ic{font-size:21px;line-height:1;margin-bottom:5px}
+.tile .t{font-size:10.5px;font-weight:650;line-height:1.25}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11.5px;font-weight:700;margin-bottom:5px;color:#334155}
+.field .hint{font-size:10.5px;color:var(--muted);margin-top:4px}
+.list-item{display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid #f1f5f9}
+.list-item:last-child{border-bottom:none}
+.dotic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:14px;flex-shrink:0;background:#eef2f7}
+.sheet{position:fixed;inset:0;background:rgba(8,20,33,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-in{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;animation:up .22s}
+.sheet-grab{width:40px;height:4px;background:#e2e8f0;border-radius:99px;margin:0 auto 14px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 16px;border-radius:12px;font-size:12.5px;z-index:200;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:88%;text-align:center;animation:up .2s}
+.toast.ok{background:#166534}.toast.warn{background:#92400e}.toast.danger{background:#991b1b}
+.offline{background:#fef3c7;color:#92400e;font-size:11px;font-weight:650;padding:6px 14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block}
+.sync-dot.pending{background:#f0a71b}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.photo-add{border:2px dashed #cbd5e1;border-radius:11px;aspect-ratio:1;display:grid;place-items:center;color:#94a3b8;font-size:22px;background:#f8fafc}
+.photo-thumb{border-radius:11px;aspect-ratio:1;background:linear-gradient(140deg,#cbd5e1,#94a3b8);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:20px}
+.tasks .tk{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1f5f9}
+.tasks .tk:last-child{border-bottom:none}
+.cbx{width:19px;height:19px;border:2px solid #cbd5e1;border-radius:6px;flex-shrink:0;display:grid;place-items:center;font-size:11px;color:#fff;margin-top:1px}
+.cbx.on{background:#16a34a;border-color:#16a34a}
+.seg{display:flex;background:#eef2f7;border-radius:11px;padding:3px;gap:2px;margin-bottom:12px}
+.seg button{flex:1;padding:8px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted)}
+.seg button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.stat{background:#fff;border-radius:13px;padding:11px;text-align:center}
+.stat .v{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.stat .k{font-size:9.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:750}
+.back{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:15px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= SAFE STORAGE (aman di iframe/privat) ================= */
+const MEM = {};
+const LS = {
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v === null ? d : v; }
+    catch (e) { return k in MEM ? MEM[k] : d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) { MEM[k] = v; }
+  }
+};
+/* ================= DATA LAPANGAN ================= */
+const ME = {
+  mandor: { name: "Sutrisno", role: "Mandor Blasting & Painting", site: "Dock Lamongan", project: "PRJ-2025-041", pname: "Docking Repair KM. Samudra Line 3", progress: 68, end: "20 Des 2025" },
+  sm: { name: "Bambang Sujarwo", role: "Site Manager", site: "Dock Lamongan", project: "PRJ-2025-041", pname: "Docking Repair KM. Samudra Line 3", progress: 68, end: "20 Des 2025" },
+  pm: { name: "Hendra Wijaya", role: "Project Manager", site: "Semua Site", project: "PRJ-2025-041", pname: "Docking Repair KM. Samudra Line 3", progress: 68, end: "20 Des 2025" }
+};
+let ROLE = LS.get("lsi_role", "sm");
+
+const SCOPE = [
+  { code: "B.01", name: "Scraping + Blasting SA 2.5", unit: "m2", vol: 1850, done: 1850, w: 20 },
+  { code: "B.02", name: "Coating Epoxy Primer", unit: "m2", vol: 1850, done: 1420, w: 12 },
+  { code: "B.03", name: "Anti Fouling Paint 2 layer", unit: "m2", vol: 1850, done: 980, w: 12 },
+  { code: "C.01", name: "Deck Replating 10 mm", unit: "m2", vol: 84, done: 62, w: 20 },
+  { code: "C.03", name: "Valve Installation", unit: "pcs", vol: 18, done: 5, w: 8 },
+  { code: "D.01", name: "Overhaul Auxiliary Engine", unit: "unit", vol: 1, done: 0, w: 15 }
+];
+
+const TASKS = [
+  { id: 1, t: "Blasting area bottom frame 20–24", done: true, who: "Tim Blasting A" },
+  { id: 2, t: "Coating primer zone A (sisa 40 m²)", done: true, who: "Tim Painting" },
+  { id: 3, t: "Laporan QC replating plate 7–9", done: false, who: "QC" },
+  { id: 4, t: "Persiapan overhaul AE (disassembly)", done: false, who: "Tim Mesin" }
+];
+
+const REPORTS = JSON.parse(LS.get("lsi_reports", "[]"));
+const SORS = JSON.parse(LS.get("lsi_sors", "[]"));
+let QUEUE = JSON.parse(LS.get("lsi_queue", "[]"));
+
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const fdate = d => new Date(d).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+const fnum = n => Number(n || 0).toLocaleString("id-ID");
+
+let PAGE = "home";
+let SUB = null;
+
+/* ================= UI HELPERS ================= */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function toast(msg, type = "") {
+  const t = document.createElement("div");
+  t.className = "toast " + type; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = 0; t.style.transition = ".3s"; setTimeout(() => t.remove(), 320); }, 2400);
+}
+function sheet(title, body, onMount) {
+  const el = document.createElement("div");
+  el.className = "sheet";
+  el.innerHTML = `<div class="sheet-in"><div class="sheet-grab"></div>
+    <div class="row between" style="margin-bottom:14px"><div class="h">${title}</div><button onclick="this.closest('.sheet').remove()" style="font-size:20px;color:#94a3b8">✕</button></div>
+    ${body}</div>`;
+  document.body.appendChild(el);
+  el.addEventListener("click", e => { if (e.target === el) el.remove(); });
+  if (onMount) onMount(el);
+  return el;
+}
+const closeSheet = () => document.querySelector(".sheet")?.remove();
+
+function save() {
+  LS.set("lsi_reports", JSON.stringify(REPORTS));
+  LS.set("lsi_sors", JSON.stringify(SORS));
+  LS.set("lsi_queue", JSON.stringify(QUEUE));
+}
+function enqueue(type, payload) {
+  QUEUE.push({ type, payload, at: new Date().toISOString() });
+  save();
+  setTimeout(() => toast("Tersimpan offline — akan sinkron otomatis", "warn"), 400);
+}
+
+/* ================= HEADER / NAV ================= */
+function header(title, sub, back) {
+  const m = ME[ROLE];
+  return `<div class="topbar"><div class="tb-row">
+    ${back ? `<button class="back" onclick="nav('home')">‹</button>` : ""}
+    <div class="grow"><div class="tb-title">${esc(title)}</div><div class="tb-sub">${esc(sub || m.site)}</div></div>
+    ${back ? "" : `<div class="avat">${m.name.split(" ").map(w => w[0]).slice(0, 2).join("")}</div>`}
+  </div></div>`;
+}
+function navbar() {
+  const items = [["home", "🏠", "Beranda"], ["progres", "📋", "Proyek"], ["lapor", "➕", "Lapor"], ["k3", "🦺", "K3"], ["profil", "👤", "Profil"]];
+  return `<div class="nav">${items.map(([k, i, t]) =>
+    `<div class="${PAGE === k ? "active" : ""}" onclick="nav('${k}')"><span>${i}</span>${t}</div>`).join("")}</div>`;
+}
+function nav(p) { PAGE = p; SUB = null; render(); window.scrollTo(0, 0); }
+
+/* ================= PAGES ================= */
+function pageHome() {
+  const m = ME[ROLE];
+  const pending = QUEUE.length;
+  const doneWeight = SCOPE.reduce((a, s) => a + (s.done / s.vol) * s.w, 0);
+  return `
+  ${header("Halo, " + m.name.split(" ")[0] + " 👋", m.role)}
+  ${pending ? `<div class="offline"><span class="sync-dot pending"></span>${pending} data menunggu sinkronisasi</div>` : ""}
+  <div class="body">
+    <div class="card" style="background:linear-gradient(150deg,#12466f,#0b3355);color:#fff;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(240,167,27,.22)"></div>
+      <div class="lbl" style="color:#9fbdd8">PROYEK AKTIF</div>
+      <div style="font-size:14.5px;font-weight:750;margin:4px 0 10px;line-height:1.3">${esc(m.pname)}</div>
+      <div class="row between f11" style="margin-bottom:5px"><span style="color:#9fbdd8">Progres fisik</span><b>${m.progress}%</b></div>
+      <div class="bar gold"><i style="width:${m.progress}%"></i></div>
+      <div class="row between f11" style="margin-top:8px;color:#9fbdd8"><span>${esc(m.project)}</span><span>Target ${m.end}</span></div>
+    </div>
+
+    <div class="grid3" style="margin-bottom:11px">
+      <div class="stat"><div class="v">${fnum(SCOPE.reduce((a, s) => a + s.done, 0))}</div><div class="k">Volume</div></div>
+      <div class="stat"><div class="v">18</div><div class="k">Pekerja</div></div>
+      <div class="stat"><div class="v">${REPORTS.length}</div><div class="k">Laporan</div></div>
+    </div>
+
+    <div class="lbl" style="margin:14px 2px 8px">AKSI CEPAT</div>
+    <div class="grid3">
+      ${[["📷", "Lapor Harian", "lapor"], ["⏱", "Absensi", "absen"], ["⚠", "Lapor K3", "k3"],
+      ["📦", "Minta Material", "material"], ["✅", "Checklist QC", "qc"], ["📄", "Permit Kerja", "permit"],
+      ["📊", "Input Progres", "progres"], ["🔄", "Sinkronisasi", "sync"], ["📖", "SOP & Dokumen", "dok"]]
+      .map(([i, t, k]) => `<div class="tile" onclick="nav('${k}')"><div class="ic">${i}</div><div class="t">${t}</div></div>`).join("")}
+    </div>
+
+    <div class="card" style="margin-top:12px;background:#fffbeb;border:1px solid #fde68a">
+      <div class="row" style="align-items:flex-start"><span style="font-size:18px">🌧️</span>
+        <div class="grow"><div class="f12 b7" style="color:#92400e">Peringatan Cuaca</div>
+        <div class="f11" style="color:#92400e;line-height:1.4">Hujan diperkirakan pukul 14:00. Selesaikan aplikasi coating sebelum 13:00 — kelembapan >85% merusak daya lekat.</div></div></div>
+    </div>
+
+    <div class="card tight" style="margin-top:11px">
+      <div class="row between" style="padding:12px 14px 6px"><div class="h" style="font-size:13.5px">Tugas Hari Ini</div>
+        <span class="chip info">${TASKS.filter(t => t.done).length}/${TASKS.length}</span></div>
+      <div style="padding:0 14px 8px" class="tasks">
+        ${TASKS.map(t => `<div class="tk"><div class="cbx ${t.done ? "on" : ""}" onclick="toggleTask(${t.id})">${t.done ? "✓" : ""}</div>
+          <div class="grow"><div class="f12 ${t.done ? "muted" : "b7"}" style="${t.done ? "text-decoration:line-through" : ""}">${esc(t.t)}</div>
+          <div class="f11 muted">${esc(t.who)}</div></div></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="card tight" style="margin-top:11px">
+      <div class="row between" style="padding:12px 14px"><div class="h" style="font-size:13.5px">Laporan Terakhir</div>
+        <button class="btn sm" onclick="nav('lapor')">+ Baru</button></div>
+      ${REPORTS.length ? REPORTS.slice(-3).reverse().map(r => `<div class="list-item">
+        <div class="dotic">📷</div>
+        <div class="grow"><div class="f12 b7">${esc(r.item)}</div>
+        <div class="f11 muted">${fdate(r.date)} · ${fnum(r.vol)} ${r.unit} · ${r.man} pekerja</div></div>
+        <span class="chip ${r.synced ? "ok" : "warn"}">${r.synced ? "Terkirim" : "Pending"}</span></div>`).join("")
+      : `<div class="list-item"><div class="dotic">🗒</div><div class="grow f12 muted">Belum ada laporan hari ini</div></div>`}
+    </div>
+  </div>`;
+}
+function toggleTask(id) {
+  const t = TASKS.find(x => x.id === id);
+  t.done = !t.done;
+  render();
+  if (t.done) toast("Tugas ditandai selesai", "ok");
+}
+
+function pageLapor() {
+  return `${header("Laporan Harian", "Input progres + foto lapangan", true)}
+  <div class="body">
+    <div class="card">
+      <div class="field"><label>Tanggal</label><input type="date" id="lDate" value="${todayISO()}"></div>
+      <div class="field"><label>Item Pekerjaan</label>
+        <select id="lItem">${SCOPE.map(s => `<option value="${s.code}">${s.code} — ${s.name}</option>`).join("")}</select></div>
+      <div class="grid2">
+        <div class="field"><label>Volume Selesai</label><input type="number" id="lVol" placeholder="0" inputmode="decimal"></div>
+        <div class="field"><label>Satuan</label><input type="text" id="lUnit" value="m2"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Tenaga Kerja</label><input type="number" id="lMan" value="18" inputmode="numeric"></div>
+        <div class="field"><label>Cuaca</label><select id="lCuaca"><option>☀ Cerah</option><option>☁ Berawan</option><option>🌧 Hujan</option><option>🌬 Berangin</option></select></div>
+      </div>
+      <div class="field"><label>Catatan Lapangan</label><textarea id="lNote" placeholder="Kendala, kebutuhan material, instruksi…"></textarea></div>
+      <div class="field"><label>Foto Progres (min. 1)</label>
+        <div class="photo-grid" id="lPhotos">
+          <div class="photo-thumb">📷</div>
+          <div class="photo-thumb">📷</div>
+          <div class="photo-add" onclick="addPhoto()">＋</div>
+        </div>
+        <div class="hint">Foto otomatis diberi geo-tag & waktu. Kompres ke ±300 KB agar hemat kuota.</div>
+      </div>
+      <div class="card" style="background:#f8fafc;padding:11px;margin-bottom:12px">
+        <div class="row between f11"><span class="muted">Lokasi terdeteksi</span><b>Dock Lamongan</b></div>
+        <div class="row between f11" style="margin-top:4px"><span class="muted">Koordinat</span><b>-7.1186, 112.4158</b></div>
+        <div class="row between f11" style="margin-top:4px"><span class="muted">Status jaringan</span><b style="color:#b45309">Sinyal lemah — akan offline</b></div>
+      </div>
+      <button class="btn primary" onclick="submitReport()">📤 Kirim Laporan</button>
+    </div>
+    <div class="card tight">
+      <div class="row between" style="padding:12px 14px"><div class="h" style="font-size:13.5px">Riwayat Laporan</div>
+        <span class="chip gray">${REPORTS.length} entri</span></div>
+      ${REPORTS.slice().reverse().map(r => `<div class="list-item">
+        <div class="dotic">📷</div>
+        <div class="grow"><div class="f12 b7">${esc(r.item)}</div>
+        <div class="f11 muted">${fdate(r.date)} · ${fnum(r.vol)} ${r.unit} · ${esc(r.cuaca)}</div>
+        ${r.note ? `<div class="f11 muted" style="font-style:italic">"${esc(r.note)}"</div>` : ""}</div>
+        <span class="chip ${r.synced ? "ok" : "warn"}">${r.synced ? "✓" : "⏳"}</span></div>`).join("") ||
+      `<div class="list-item"><div class="dotic">🗒</div><div class="grow f12 muted">Belum ada laporan</div></div>`}
+    </div>
+  </div>`;
+}
+function addPhoto() {
+  const g = document.getElementById("lPhotos");
+  const d = document.createElement("div");
+  d.className = "photo-thumb"; d.textContent = "📷";
+  g.insertBefore(d, g.lastElementChild);
+  toast("Foto ditambahkan");
+}
+function submitReport() {
+  const item = document.getElementById("lItem");
+  const vol = document.getElementById("lVol").value;
+  if (!vol) return toast("Volume wajib diisi", "danger");
+  const r = {
+    date: document.getElementById("lDate").value, code: item.value,
+    item: item.options[item.selectedIndex].text.split("— ")[1],
+    vol: +vol, unit: document.getElementById("lUnit").value,
+    man: +document.getElementById("lMan").value,
+    cuaca: document.getElementById("lCuaca").value,
+    note: document.getElementById("lNote").value, synced: navigator.onLine
+  };
+  REPORTS.push(r);
+  if (!navigator.onLine) enqueue("report", r); else { save(); toast("Laporan terkirim ke Site Manager", "ok"); }
+  save();
+  setTimeout(() => nav("home"), 700);
+}
+
+function pageProgres() {
+  return `${header("Progres & Bobot Pekerjaan", "Input volume → bobot otomatis", true)}
+  <div class="body">
+    <div class="card">
+      <div class="row between" style="margin-bottom:8px"><div class="lbl">BOBOT TERPASANG</div>
+        <b class="f12">${SCOPE.reduce((a, s) => a + (s.done / s.vol) * s.w, 0).toFixed(1)}%</b></div>
+      <div class="bar gold"><i style="width:${SCOPE.reduce((a, s) => a + (s.done / s.vol) * s.w, 0)}%"></i></div>
+      <div class="f11 muted" style="margin-top:6px">Total bobot RAB: ${SCOPE.reduce((a, s) => a + s.w, 0)}%</div>
+    </div>
+    ${SCOPE.map((s, i) => {
+    const p = s.done / s.vol * 100;
+    return `<div class="card" style="padding:13px">
+        <div class="row between" style="margin-bottom:7px">
+          <div class="grow"><div class="f12 b7">${esc(s.name)}</div>
+            <div class="f11 muted">${s.code} · bobot ${s.w}%</div></div>
+          <span class="chip ${p === 100 ? "ok" : p > 0 ? "warn" : "gray"}">${Math.round(p)}%</span>
+        </div>
+        <div class="bar ${p === 100 ? "" : "gold"}" style="margin-bottom:9px"><i style="width:${p}%"></i></div>
+        <div class="row between f11" style="margin-bottom:8px">
+          <span class="muted">${fnum(s.done)} / ${fnum(s.vol)} ${s.unit}</span>
+          <span class="muted">Sisa ${fnum(s.vol - s.done)} ${s.unit}</span>
+        </div>
+        <div class="row" style="gap:7px">
+          <input type="number" id="pv${i}" placeholder="Volume baru" inputmode="decimal" style="padding:9px 11px;font-size:13px">
+          <button class="btn sm primary" onclick="addVol(${i})">Simpan</button>
+        </div>
+      </div>`;
+  }).join("")}
+  </div>`;
+}
+function addVol(i) {
+  const v = +document.getElementById("pv" + i).value;
+  if (!v) return toast("Isi volume", "danger");
+  SCOPE[i].done = Math.min(SCOPE[i].vol, SCOPE[i].done + v);
+  save(); render();
+  toast("Progres diperbarui +" + v + " " + SCOPE[i].unit, "ok");
+}
+
+function pageK3() {
+  return `${header("K3 — Lapor Bahaya", "Safety Observation Report", true)}
+  <div class="body">
+    <div class="card" style="background:#fef2f2;border:1px solid #fecaca">
+      <div class="row" style="align-items:flex-start"><span style="font-size:20px">🦺</span>
+        <div class="grow"><div class="f13 b7" style="color:#991b1b">Lapor dalam 3 tap</div>
+        <div class="f11" style="color:#b91c1c;line-height:1.4">Setiap temuan wajib dilaporkan. Laporan Anda membantu mencegah kecelakaan kerja dan menjaga skor CSMS perusahaan.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="field"><label>Jenis Temuan</label>
+        <select id="kType"><option>Unsafe Condition (kondisi tidak aman)</option><option>Unsafe Action (tindakan tidak aman)</option><option>Near Miss (hampir kecelakaan)</option><option>Kerusakan Alat</option><option>Kebersihan / Housekeeping</option></select></div>
+      <div class="field"><label>Tingkat Bahaya</label>
+        <div class="grid3" id="kSev">
+          <div class="tile" data-sev="Low" onclick="pickSev(this)" style="border:1px solid #e5eaf0"><div class="ic">🟢</div><div class="t">Rendah</div></div>
+          <div class="tile" data-sev="Medium" onclick="pickSev(this)" style="border:1px solid #e5eaf0"><div class="ic">🟡</div><div class="t">Sedang</div></div>
+          <div class="tile" data-sev="High" onclick="pickSev(this)" style="border:1px solid #e5eaf0"><div class="ic">🔴</div><div class="t">Tinggi</div></div>
+        </div>
+      </div>
+      <div class="field"><label>Lokasi / Area</label>
+        <select id="kLoc"><option>Area blasting — bottom hull</option><option>Scaffold level 3</option><option>Ruang pompa</option><option>Gudang material site</option><option>Area coating zone A</option><option>Lainnya</option></select></div>
+      <div class="field"><label>Deskripsi Kejadian</label><textarea id="kDesc" placeholder="Apa yang terjadi, siapa terlibat, potensi dampak…"></textarea></div>
+      <div class="field"><label>Foto Temuan</label>
+        <div class="photo-grid"><div class="photo-add" onclick="toast('Kamera dibuka')">＋</div>
+          <div class="photo-add" onclick="toast('Kamera dibuka')">＋</div><div class="photo-add" onclick="toast('Kamera dibuka')">＋</div></div></div>
+      <button class="btn danger" onclick="submitSOR()">⚠ Laporkan Sekarang</button>
+    </div>
+    <div class="card tight">
+      <div class="row between" style="padding:12px 14px"><div class="h" style="font-size:13.5px">Laporan K3 Saya</div>
+        <span class="chip gray">${SORS.length}</span></div>
+      ${SORS.slice().reverse().map(s => `<div class="list-item"><div class="dotic" style="background:${s.sev === "High" ? "#fee2e2" : "#fef3c7"}">${s.sev === "High" ? "🔴" : "🟡"}</div>
+        <div class="grow"><div class="f12 b7">${esc(s.type)}</div>
+        <div class="f11 muted">${esc(s.loc)} · ${fdate(s.at)}</div></div>
+        <span class="chip ${s.sev === "High" ? "danger" : "warn"}">${s.sev}</span></div>`).join("") ||
+      `<div class="list-item"><div class="dotic">✅</div><div class="grow f12 muted">Tidak ada temuan dilaporkan</div></div>`}
+    </div>
+  </div>`;
+}
+let SEV = "Medium";
+function pickSev(el) {
+  SEV = el.dataset.sev;
+  document.querySelectorAll("#kSev .tile").forEach(t => t.style.border = "1px solid #e5eaf0");
+  el.style.border = "2px solid #0f766e";
+}
+function submitSOR() {
+  const desc = document.getElementById("kDesc").value;
+  if (desc.length < 8) return toast("Deskripsi minimal 8 karakter", "danger");
+  const s = { type: document.getElementById("kType").value.split(" (")[0], sev: SEV, loc: document.getElementById("kLoc").value, desc, at: new Date().toISOString() };
+  SORS.push(s); save();
+  if (!navigator.onLine) enqueue("sor", s);
+  toast("Laporan K3 terkirim ke Safety Officer", "ok");
+  setTimeout(() => nav("home"), 800);
+}
+
+function pageAbsen() {
+  return `${header("Absensi Lapangan", "Selfie + verifikasi lokasi", true)}
+  <div class="body">
+    <div class="card" style="text-align:center;padding:22px 14px">
+      <div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(150deg,#12466f,#0b3355);margin:0 auto 14px;display:grid;place-items:center;color:#fff;font-size:36px">👷</div>
+      <div class="h">${esc(ME[ROLE].name)}</div>
+      <div class="f12 muted" style="margin-bottom:4px">${esc(ME[ROLE].role)}</div>
+      <span class="chip teal" style="margin-top:6px">Shift Pagi · 07:00–16:00</span>
+    </div>
+    <div class="card">
+      <div class="row between f12" style="padding:5px 0"><span class="muted">Jam masuk</span><b>07:12 WIB</b></div>
+      <div class="row between f12" style="padding:5px 0"><span class="muted">Lokasi</span><b>Dock Lamongan ✓</b></div>
+      <div class="row between f12" style="padding:5px 0"><span class="muted">Jarak dari site</span><b style="color:#16a34a">42 m</b></div>
+      <div class="row between f12" style="padding:5px 0"><span class="muted">Foto selfie</span><b style="color:#16a34a">Terverifikasi</b></div>
+      <div class="divider" style="height:1px;background:#f1f5f9;margin:9px 0"></div>
+      <div class="row between f12" style="padding:5px 0"><span class="muted">Jam keluar</span><b class="muted">—</b></div>
+      <div class="row between f12" style="padding:5px 0"><span class="muted">Lembur tercatat</span><b>1,5 jam</b></div>
+    </div>
+    <div class="grid2">
+      <button class="btn primary" onclick="toast('Absen masuk tercatat 07:12','ok')">📸 Absen Masuk</button>
+      <button class="btn" onclick="toast('Absen keluar tercatat','ok')">🚪 Absen Keluar</button>
+    </div>
+    <div class="card" style="margin-top:12px;background:#f8fafc">
+      <div class="f12 b7 mb0" style="margin-bottom:6px">Rekap 7 Hari</div>
+      <div class="row between f11" style="padding:3px 0"><span class="muted">Hadir</span><b>6 hari</b></div>
+      <div class="row between f11" style="padding:3px 0"><span class="muted">Terlambat</span><b>0</b></div>
+      <div class="row between f11" style="padding:3px 0"><span class="muted">Total lembur</span><b>7,5 jam</b></div>
+    </div>
+    <div class="card" style="background:#f0fdfa;border:1px solid #99f6e4;margin-top:11px">
+      <div class="f11" style="color:#0f766e;line-height:1.45">💡 Absensi memakai GPS + selfie agar hanya bisa dilakukan di lokasi proyek. Data langsung masuk ke payroll tanpa rekap manual.</div>
+    </div>
+  </div>`;
+}
+
+function pageMaterial() {
+  return `${header("Permintaan Material", "Request ke gudang site", true)}
+  <div class="body">
+    <div class="card">
+      <div class="field"><label>Gudang Tujuan</label><select><option>Gudang Site Lamongan</option><option>Gudang Workshop Sragen</option></select></div>
+      <div class="field"><label>Material</label>
+        <select id="mMat"><option>Abrasive G25 (sak)</option><option>Epoxy Primer 20 L (pail)</option><option>Anti Fouling 20 L (pail)</option><option>Electrode E7018 (box)</option><option>Plate 10 mm (lembar)</option><option>Thinner A (pail)</option><option>Safety Harness (pcs)</option></select></div>
+      <div class="grid2">
+        <div class="field"><label>Jumlah</label><input type="number" placeholder="0" inputmode="numeric"></div>
+        <div class="field"><label>Dibutuhkan</label><input type="date" value="${todayISO()}"></div>
+      </div>
+      <div class="field"><label>Item pekerjaan terkait</label>
+        <select>${SCOPE.map(s => `<option>${s.code} — ${s.name}</option>`).join("")}</select></div>
+      <div class="field"><label>Catatan</label><textarea placeholder="Urgensi, spesifikasi khusus…"></textarea></div>
+      <button class="btn gold" onclick="toast('Permintaan dikirim ke gudang site','ok');setTimeout(()=>nav('home'),700)">📦 Kirim Permintaan</button>
+    </div>
+    <div class="card tight">
+      <div class="row between" style="padding:12px 14px"><div class="h" style="font-size:13.5px">Permintaan Saya</div></div>
+      ${[["Abrasive G25", "40 sak", "Disetujui", "ok"], ["Electrode E7018", "12 box", "Menunggu", "warn"], ["Plate 10 mm", "6 lembar", "Dikirim", "info"]]
+      .map(([m, q, s, c]) => `<div class="list-item"><div class="dotic">📦</div>
+        <div class="grow"><div class="f12 b7">${m}</div><div class="f11 muted">${q} · hari ini</div></div>
+        <span class="chip ${c}">${s}</span></div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function pageQC() {
+  const items = [
+    ["Visual las bersih, tidak ada undercut", true],
+    ["Ketebalan coating sesuai spec (DFT 75 µm)", true],
+    ["Blast profile SA 2.5 terverifikasi", true],
+    ["Tidak ada blister / pin hole", false],
+    ["Dimensi replating sesuai gambar", false]
+  ];
+  return `${header("Checklist QC / ITP", "Inspeksi & tanda tangan digital", true)}
+  <div class="body">
+    <div class="card">
+      <div class="row between" style="margin-bottom:10px"><div><div class="f13 b7">Inspeksi Coating Zone A</div>
+        <div class="f11 muted">ITP-002 · Rev.2 · P001</div></div><span class="chip info">In Progress</span></div>
+      ${items.map(([t, ok], i) => `<div class="tk" style="display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1f5f9">
+        <div class="cbx ${ok ? "on" : ""}" onclick="toast('Status item diubah')">${ok ? "✓" : ""}</div>
+        <div class="grow f12">${t}</div></div>`).join("")}
+      <button class="btn teal" style="margin-top:12px" onclick="toast('Checklist disimpan + tanda tangan digital','ok')">✍ Tanda Tangan & Simpan</button>
+    </div>
+    <div class="card" style="background:#f8fafc">
+      <div class="f12 b7">Standar Acuan</div>
+      <div class="f11 muted" style="margin-top:4px;line-height:1.5">• SSPC-SP10 / SA 2.5<br>• ISO 8501-1 (visual)<br>• ASTM D4417 (profile)<br>• NACE SP0188 (holiday test)</div>
+    </div>
+  </div>`;
+}
+
+function pagePermit() {
+  return `${header("Permit to Work", "Izin kerja berisiko tinggi", true)}
+  <div class="body">
+    ${[["🔥", "Hot Work Permit", "Area blasting & welding", "ok", "Berlaku s.d. 17:00"],
+    ["🕳", "Confined Space Entry", "Ruang pompa P006", "warn", "Menunggu approval"],
+    ["⬆", "Working at Height", "Scaffold level 3", "ok", "Berlaku s.d. 17:00"],
+    ["🏗", "Lifting Operation", "Crane 5T area deck", "ok", "Berlaku s.d. 16:00"]]
+      .map(([i, n, d, c, s]) => `<div class="card"><div class="row">
+        <div class="dotic" style="background:${c === "ok" ? "#dcfce7" : "#fef3c7"};font-size:17px">${i}</div>
+        <div class="grow"><div class="f12 b7">${n}</div><div class="f11 muted">${d}</div><div class="f11" style="color:#0f766e;margin-top:2px">${s}</div></div>
+        <span class="chip ${c}">${c === "ok" ? "Aktif" : "Pending"}</span></div></div>`).join("")}
+    <button class="btn primary" onclick="toast('Form permit baru dibuka')">+ Ajukan Permit Baru</button>
+    <div class="card" style="margin-top:12px;background:#fef2f2;border:1px solid #fecaca">
+      <div class="f11" style="color:#991b1b;line-height:1.5">⚠ Pekerjaan berisiko tinggi <b>tidak boleh dimulai</b> tanpa permit aktif. Aplikasi memblokir input progres untuk item pekerjaan yang permit-nya belum disetujui.</div>
+    </div>
+  </div>`;
+}
+
+function pageSync() {
+  return `${header("Sinkronisasi Data", QUEUE.length + " item menunggu", true)}
+  <div class="body">
+    <div class="card" style="text-align:center;padding:24px 14px">
+      <div style="font-size:40px;margin-bottom:8px">${QUEUE.length ? "🔄" : "✅"}</div>
+      <div class="h">${QUEUE.length ? QUEUE.length + " data menunggu" : "Semua data tersinkron"}</div>
+      <div class="f12 muted" style="margin-top:4px">${QUEUE.length ? "Data aman tersimpan di HP. Sinkron otomatis saat sinyal tersedia." : "Laporan, absensi & K3 sudah terkirim ke kantor."}</div>
+      <button class="btn primary" style="margin-top:14px" onclick="doSync()">Sinkronkan Sekarang</button>
+    </div>
+    ${QUEUE.map((q, i) => `<div class="card" style="padding:12px">
+      <div class="row between"><div class="f12 b7">${q.type === "report" ? "📷 Laporan harian" : q.type === "sor" ? "⚠ Laporan K3" : "📦 " + q.type}</div>
+      <span class="chip warn">Pending</span></div>
+      <div class="f11 muted" style="margin-top:3px">${new Date(q.at).toLocaleString("id-ID")}</div></div>`).join("")}
+    <div class="card" style="background:#f0fdfa;border:1px solid #99f6e4">
+      <div class="f11" style="color:#0f766e;line-height:1.5">💡 Mode offline: laporan tetap bisa dibuat tanpa sinyal (umum di area galangan). Begitu HP mendapat sinyal, data dikirim otomatis tanpa perlu menekan tombol.</div>
+    </div>
+  </div>`;
+}
+function doSync() {
+  if (!QUEUE.length) return toast("Tidak ada data untuk disinkronkan", "warn");
+  toast("Menyinkronkan " + QUEUE.length + " data…");
+  setTimeout(() => {
+    REPORTS.forEach(r => r.synced = true);
+    QUEUE = []; save();
+    toast("Sinkronisasi selesai ✓", "ok");
+    render();
+  }, 1100);
+}
+
+function pageDok() {
+  return `${header("SOP & Dokumen Proyek", "Versi terkontrol", true)}
+  <div class="body">
+    ${[["DOK-P001-012", "Working Instruction Blasting SA 2.5", "Rev.2", "ok"],
+    ["DOK-P001-015", "JSA Deck Replating", "Rev.1", "ok"],
+    ["DOK-P001-020", "Method Statement Coating 3 Layer", "Rev.3", "ok"],
+    ["DOK-QC-002", "ITP (Inspection & Test Plan)", "Rev.2", "ok"],
+    ["DOK-P001-030", "JSA Overhaul Auxiliary Engine", "Draft", "warn"]]
+      .map(([no, n, v, c]) => `<div class="card" style="padding:12px"><div class="row">
+        <div class="dotic">📄</div><div class="grow"><div class="f12 b7">${n}</div>
+        <div class="f11 muted">${no} · ${v}</div></div>
+        <span class="chip ${c}">${c === "ok" ? "Aktif" : "Draft"}</span></div></div>`).join("")}
+    <div class="card" style="background:#f8fafc"><div class="f11 muted" style="line-height:1.5">Selalu buka dokumen dari aplikasi agar dijamin versi terbaru. Mencetak dokumen tanpa QR verifikasi berisiko memakai revisi lama.</div></div>
+  </div>`;
+}
+
+function pageProfil() {
+  const m = ME[ROLE];
+  return `${header("Profil & Pengaturan", m.role)}
+  <div class="body">
+    <div class="card" style="text-align:center;padding:20px 14px">
+      <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(150deg,#12466f,#0b3355);margin:0 auto 10px;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:750">
+        ${m.name.split(" ").map(w => w[0]).slice(0, 2).join("")}</div>
+      <div class="h">${esc(m.name)}</div><div class="f12 muted">${esc(m.role)}</div>
+      <div class="row" style="justify-content:center;gap:6px;margin-top:8px"><span class="chip teal">LSI-010</span><span class="chip ok">Aktif</span></div>
+    </div>
+    <div class="card tight">
+      <div class="list-item"><div class="dotic">🏗</div><div class="grow"><div class="f12 b7">Proyek Aktif</div><div class="f11 muted">${esc(m.pname)}</div></div></div>
+      <div class="list-item"><div class="dotic">📍</div><div class="grow"><div class="f12 b7">Penempatan</div><div class="f11 muted">${esc(m.site)}</div></div></div>
+      <div class="list-item"><div class="dotic">🆔</div><div class="grow"><div class="f12 b7">NIP</div><div class="f11 muted">LSI-010 · Mandor</div></div></div>
+      <div class="list-item"><div class="dotic">📅</div><div class="grow"><div class="f12 b7">Sisa Cuti</div><div class="f11 muted">9 hari</div></div></div>
+    </div>
+    <div class="card">
+      <div class="lbl" style="margin-bottom:8px">MODE PERAN (DEMO)</div>
+      <div class="seg">${[["mandor", "Mandor"], ["sm", "Site Mgr"], ["pm", "Project Mgr"]].map(([k, t]) =>
+        `<button class="${ROLE === k ? "active" : ""}" onclick="setRole('${k}')">${t}</button>`).join("")}</div>
+      <div class="f11 muted" style="margin-top:6px">Di produksi, peran ditentukan dari akun login & hak akses.</div>
+    </div>
+    <div class="card tight">
+      <div class="list-item" onclick="toast('Mode gelap segera hadir')"><div class="dotic">🌙</div><div class="grow f12 b7">Mode Gelap</div><span class="f11 muted">›</span></div>
+      <div class="list-item" onclick="nav('sync')"><div class="dotic">🔄</div><div class="grow f12 b7">Sinkronisasi Data</div><span class="chip ${QUEUE.length ? "warn" : "ok"}">${QUEUE.length || "✓"}</span></div>
+      <div class="list-item" onclick="toast('Ukuran cache: 4,2 MB')"><div class="dotic">💾</div><div class="grow f12 b7">Data Offline</div><span class="f11 muted">4,2 MB</span></div>
+      <div class="list-item" onclick="toast('Bantuan dihubungi')"><div class="dotic">❓</div><div class="grow f12 b7">Bantuan & Panduan</div><span class="f11 muted">›</span></div>
+      <div class="list-item" onclick="toast('Logout')"><div class="dotic">🚪</div><div class="grow f12 b7" style="color:#dc2626">Keluar</div></div>
+    </div>
+    <div class="card" style="text-align:center;background:#f8fafc">
+      <div class="f11 muted">LSI Lapangan v1.0.0 · PWA</div>
+      <div class="f11 muted mt6" style="margin-top:3px">CV. Lima Samudra Indonesia</div>
+      <div class="f11" style="color:#94a3b8;margin-top:6px">Pasang ke layar utama: Chrome → menu ⋮ → "Tambahkan ke layar Utama"</div>
+    </div>
+  </div>`;
+}
+function setRole(r) { ROLE = r; LS.set("lsi_role", r); render(); toast("Mode: " + ME[r].role, "ok"); }
+
+/* ================= RENDER ================= */
+function render() {
+  const pages = { home: pageHome, lapor: pageLapor, progres: pageProgres, k3: pageK3, absen: pageAbsen, material: pageMaterial, qc: pageQC, permit: pagePermit, sync: pageSync, dok: pageDok, profil: pageProfil };
+  const fn = pages[PAGE] || pageHome;
+  const showNav = !["lapor", "progres", "k3", "absen", "material", "qc", "permit", "sync", "dok"].includes(PAGE);
+  document.getElementById("app").innerHTML = fn() + (showNav ? navbar() : `<div class="nav">${[["home", "🏠", "Beranda"], ["progres", "📋", "Proyek"], ["lapor", "➕", "Lapor"], ["k3", "🦺", "K3"], ["profil", "👤", "Profil"]].map(([k, i, t]) =>
+    `<div class="${PAGE === k ? "active" : ""}" onclick="nav('${k}')"><span>${i}</span>${t}</div>`).join("")}</div>`);
+}
+
+window.addEventListener("online", () => { toast("Kembali online — sinkronisasi otomatis", "ok"); if (QUEUE.length) doSync(); });
+window.addEventListener("offline", () => toast("Mode offline aktif — data tersimpan di HP", "warn"));
+try {
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => { });
+  }
+} catch (e) { /* iframe/preview tanpa SW */ }
+render();
+</script>
+</body>
+</html>

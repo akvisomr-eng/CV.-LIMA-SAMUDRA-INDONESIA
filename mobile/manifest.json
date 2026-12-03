@@ -1,0 +1,21 @@
+{
+  "name": "LSI Lapangan — Pelaksana Proyek",
+  "short_name": "LSI Lapangan",
+  "description": "Aplikasi pelaksana lapangan CV. Lima Samudra Indonesia: laporan harian, progres, absensi, K3 & QC. Bekerja offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5f9",
+  "theme_color": "#0b3355",
+  "lang": "id",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Laporan Harian", "short_name": "Lapor", "description": "Buat laporan harian lapangan", "url": "./index.html#lapor" },
+    { "name": "Lapor K3", "short_name": "K3", "description": "Laporkan bahaya / near miss", "url": "./index.html#k3" }
+  ]
+}

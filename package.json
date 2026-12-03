@@ -1,0 +1,36 @@
+{
+  "name": "LSI Enterprise Suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem Enterprise CV. Lima Samudra Indonesia — CRM, ERP, HRD & Payroll, Warehouse, Project Management + PWA pelaksana",
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "build:prod": "python3 build.py --production",
+    "dev": "python3 -m http.server 8080",
+    "serve": "python3 -m http.server 8080",
+    "seed": "node tools/export_seed.mjs",
+    "bundle:sql": "node tools/bundle_sql.mjs",
+    "db:push": "supabase db push",
+    "db:diff": "supabase db diff",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --project-id uerzvwgyqubexqislwpu > src/db/types.ts",
+    "db:verify": "node tools/verify_db.mjs",
+    "db:deploy": "node tools/deploy_supabase.mjs",
+    "test:adapter": "node tools/test_adapter.mjs",
+    "test:web": "python3 tests/test_web.py",
+    "test:deep": "python3 tests/test_deep.py",
+    "test:mobile": "python3 tests/test_mobile.py",
+    "fn:deploy": "supabase functions deploy ai-assistant",
+    "fn:serve": "supabase functions serve ai-assistant"
+  },
+  "devDependencies": {
+    "supabase": "^2.0.0"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
